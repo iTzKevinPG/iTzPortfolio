@@ -52,7 +52,7 @@ export const liveDomain = 'itzkevindev.tech';
  * Úsalo para algo en pruebas que aún no quieras mostrar. Los nombres sensibles (admin, staging, dev…) ya se
  * filtran solos en functions/api/status.ts.
  */
-export const liveHidden: string[] = [];
+export const liveHidden: string[] = ['directorio-media'];
 
 export const liveProjects: LiveProject[] = [
 	{
