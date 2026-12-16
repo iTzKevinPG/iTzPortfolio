@@ -5,9 +5,10 @@
  */
 import { iconPath } from '@/lib/icons';
 import { contact, experience, projects, skills } from '@/data/site';
+import { liveProjects } from '@/data/live';
 
 const ui = ['linkedin', 'github', 'cv', 'arrow', 'external', 'expand', 'close', 'pause', 'play'];
-const fromData = [...experience.flatMap((e) => e.tech), ...projects.flatMap((p) => p.tech), ...skills.marquee.flat()]
+const fromData = [...experience.flatMap((e) => e.tech), ...projects.flatMap((p) => p.tech), ...skills.marquee.flat(), ...liveProjects.flatMap((p) => p.stack)]
 	.map((t) => t.icon)
 	.filter((i): i is string => !!i);
 const names = [...new Set([...ui, ...contact.channels.map((c) => c.icon), ...fromData])];

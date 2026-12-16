@@ -63,7 +63,7 @@ export const liveProjects: LiveProject[] = [
 		stage: 'lanzamiento',
 		summary: 'Directorio de negocios de Bello, con fichas, mapa y un recorrido por la calle en 3D.',
 		detail: 'En lanzamiento: preparando los primeros negocios y verificando el flujo de publicación. La imagen muestra el entorno de prueba.',
-		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'React', icon: 'react' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Three.js' }],
+		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'React', icon: 'react' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Three.js', icon: 'threedotjs' }],
 		api: { url: 'https://directorio-api.itzkevindev.tech/health', check: 'health' },
 		accent: '#ff9d3b'
 	},
@@ -141,7 +141,7 @@ export const liveProjects: LiveProject[] = [
 		stage: 'construccion',
 		summary: 'Marca y web de chorizo paisa ahumado en Orihuela, con pedidos armados para WhatsApp.',
 		detail: 'Sin API: humo y brasas en canvas, "entrar al barril" con ScrollTrigger y un termómetro de scroll.',
-		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'GSAP', icon: 'greensock' }, { name: 'Canvas' }],
+		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'GSAP', icon: 'greensock' }, { name: 'Canvas', icon: 'canvas' }],
 		accent: '#d98a4e'
 	},
 	{
@@ -157,7 +157,7 @@ export const liveProjects: LiveProject[] = [
 			{ name: 'React', icon: 'react' },
 			{ name: 'Vite', icon: 'vite' },
 			{ name: 'NestJS', icon: 'nestjs' },
-			{ name: 'BullMQ' },
+			{ name: 'BullMQ', icon: 'bullmq' },
 			{ name: 'Redis', icon: 'redis' }
 		],
 		api: { url: 'https://mitimitiapi.itzkevindev.tech/', check: 'reachable' },
@@ -173,7 +173,7 @@ export const liveProjects: LiveProject[] = [
 		summary: 'Juego de peleas en pixel art para el navegador, homenaje sin ánimo de lucro al evento Stream Fighters.',
 		detail:
 			'Proyecto de aprendizaje hecho por gusto. Motor propio en TypeScript: render, HUD, efectos y laboratorio de pruebas. Arte, audio y código originales.',
-		stack: [{ name: 'TypeScript', icon: 'typescript' }, { name: 'Canvas' }, { name: 'Vitest', icon: 'vitest' }],
+		stack: [{ name: 'TypeScript', icon: 'typescript' }, { name: 'Canvas', icon: 'canvas' }, { name: 'Vitest', icon: 'vitest' }],
 		accent: '#ff4d6d',
 		credit: {
 			name: 'Jouler Talaigua',
