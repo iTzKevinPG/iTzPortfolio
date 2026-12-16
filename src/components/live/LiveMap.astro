@@ -58,7 +58,7 @@ function build(l: Layout) {
 			ay,
 			path: `M${cx.toFixed(1)} ${cy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`,
 			apiPath: `M${x.toFixed(1)} ${y.toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)}`,
-			label: new URL(p.url).hostname.replace(`.${liveDomain}`, ''),
+			label: p.id === '501-arquitectos' ? '5.01 arquitectos' : new URL(p.url).hostname.replace(`.${liveDomain}`, ''),
 			lx: x + (right ? 16 : -16),
 			ly: y + (below ? l.font + 14 : -(l.font + 4)),
 			anchor: right ? 'start' : 'end',
@@ -164,7 +164,7 @@ function build(l: Layout) {
 					</div>
 					<p class="tip__tags">
 						<span class:list={['tip__stage', `tip__stage--${p.stage}`]}>
-							{p.stage === 'produccion' ? 'En producción' : 'En construcción'}
+							{p.stage === 'produccion' ? 'En producción' : p.stage === 'lanzamiento' ? 'En lanzamiento' : 'En construcción'}
 						</span>
 						<span>{p.kind}</span>
 					</p>
@@ -180,7 +180,7 @@ function build(l: Layout) {
 						{p.api ? (
 							<li data-live-probe={`${p.id}:api`}>
 								<span class="tip__dot tip__dot--api" aria-hidden="true" />
-								<span class="tip__probe-name">API{apiPath !== '/' ? ` ${apiPath}` : ''}</span>
+								<span class="tip__probe-name">API{p.api?.paused ? ' · pausada' : ''}{apiPath !== '/' ? ` ${apiPath}` : ''}</span>
 								<span class="tip__meta">
 									<span data-live-code>—</span> <span data-live-ms />
 								</span>
@@ -762,4 +762,10 @@ function build(l: Layout) {
 	.tip__btn :global(.tip__down) {
 		rotate: 90deg;
 	}
+
+	[data-state='paused'] .probe__dot, [data-state='paused'] > .tip__dot { background: #e6b450; border-color: #e6b450; }
+	[data-state='paused'] [data-live-code] { color: #e6b450; }
+	[data-state='paused'] .lm__api-node { fill: #e6b450; stroke: #e6b450; }
+	[data-state='paused'] > .lm__wire { stroke: #e6b450; }
+	.lc__stage--lanzamiento, .tip__stage--lanzamiento { color: #e6b450; }
 </style>

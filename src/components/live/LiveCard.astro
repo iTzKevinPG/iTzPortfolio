@@ -17,7 +17,7 @@ const shot = shots[`/src/assets/live/${p.id}.jpg`]?.default;
 const p2shot = shots[`/src/assets/live/${p.id}--p2.jpg`]?.default;
 const host = new URL(p.url).hostname;
 const apiHost = p.api ? new URL(p.api.url) : null;
-const stageLabel = p.stage === 'produccion' ? 'En producción' : 'En construcción';
+const stageLabel = p.stage === 'produccion' ? 'En producción' : p.stage === 'lanzamiento' ? 'En lanzamiento' : 'En construcción';
 ---
 
 <article id={`p-${p.id}`} class:list={['lc', { 'lc--wide': wide }]} style={`--acc:${p.accent}`} data-card data-reveal>
@@ -58,7 +58,7 @@ const stageLabel = p.stage === 'produccion' ? 'En producción' : 'En construcci�
 				{apiHost ? (
 					<li class="probe" data-live-probe={`${p.id}:api`}>
 						<span class="probe__dot probe__dot--api" aria-hidden="true" />
-						<span class="probe__name">API{apiHost.pathname !== '/' ? ` ${apiHost.pathname}` : ''}</span>
+						<span class="probe__name">API{p.api?.paused ? ' · pausada durante el desarrollo' : ''}{apiHost.pathname !== '/' ? ` ${apiHost.pathname}` : ''}</span>
 						<span class="probe__meta">
 							<span data-live-code>—</span> <span data-live-ms />
 						</span>
@@ -706,4 +706,10 @@ const stageLabel = p.stage === 'produccion' ? 'En producción' : 'En construcci�
 			transform: scale(var(--zoom, 1.1));
 		}
 	}
+
+	[data-state='paused'] .probe__dot, [data-state='paused'] > .tip__dot { background: #e6b450; border-color: #e6b450; }
+	[data-state='paused'] [data-live-code] { color: #e6b450; }
+	[data-state='paused'] .lm__api-node { fill: #e6b450; stroke: #e6b450; }
+	[data-state='paused'] > .lm__wire { stroke: #e6b450; }
+	.lc__stage--lanzamiento, .tip__stage--lanzamiento { color: #e6b450; }
 </style>

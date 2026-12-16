@@ -11,7 +11,7 @@
  * Ver docs/BRAND.md → "Proyectos en vivo".
  */
 
-export type LiveStage = 'produccion' | 'construccion';
+export type LiveStage = 'produccion' | 'construccion' | 'lanzamiento';
 export type LiveKind = 'Cliente' | 'Personal' | 'Proyecto fan';
 
 export type LiveProject = {
@@ -27,7 +27,7 @@ export type LiveProject = {
 	detail: string;
 	stack: { name: string; icon?: string }[];
 	/** API propia, si la tiene. `health`: espera 2xx. `reachable`: basta con que responda (<500). */
-	api?: { url: string; check: 'health' | 'reachable' };
+	api?: { url: string; check: 'health' | 'reachable'; paused?: boolean };
 	/** Color de acento del proyecto (su marca), solo para detalles pequeños. */
 	accent: string;
 	/** Selector que el script de capturas pulsa antes de fotografiar (p. ej. cerrar un modal de bienvenida). */
@@ -56,6 +56,30 @@ export const liveHidden: string[] = [];
 
 export const liveProjects: LiveProject[] = [
 	{
+		id: 'directorio',
+		name: 'El Directorio del Barrio',
+		url: 'https://directorio.itzkevindev.tech',
+		kind: 'Personal',
+		stage: 'lanzamiento',
+		summary: 'Directorio de negocios de Bello, con fichas, mapa y un recorrido por la calle en 3D.',
+		detail: 'En lanzamiento: preparando los primeros negocios y verificando el flujo de publicación. La imagen muestra el entorno de prueba.',
+		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'React', icon: 'react' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Three.js' }],
+		api: { url: 'https://directorio-api.itzkevindev.tech/health', check: 'health' },
+		accent: '#ff9d3b'
+	},
+	{
+		id: '501-arquitectos',
+		name: '5.01 Arquitectos',
+		url: 'https://demo-estudio-arquitectura.pages.dev',
+		kind: 'Cliente',
+		stage: 'construccion',
+		summary: 'Sitio para un estudio de arquitectura de Medellín, en proceso de construcción.',
+		detail: 'Vista de la versión local en desarrollo. El enlace abre la demo aprobada mientras llegan los recursos definitivos.',
+		stack: [{ name: 'Astro', icon: 'astro' }, { name: 'TypeScript', icon: 'typescript' }],
+		accent: '#c6b79c'
+	},
+
+	{
 		id: 'goldemchips',
 		name: "Goldem Chip's",
 		url: 'https://goldemchips.itzkevindev.tech',
@@ -70,7 +94,7 @@ export const liveProjects: LiveProject[] = [
 			{ name: 'Prisma', icon: 'prisma' },
 			{ name: 'PostgreSQL', icon: 'postgresql' }
 		],
-		api: { url: 'https://goldemchips-api.itzkevindev.tech/health', check: 'health' },
+		api: { url: 'https://goldemchips-api.itzkevindev.tech/health', check: 'health', paused: true },
 		accent: '#e6b422'
 	},
 	{
@@ -106,7 +130,7 @@ export const liveProjects: LiveProject[] = [
 			{ name: 'NestJS', icon: 'nestjs' },
 			{ name: 'Prisma', icon: 'prisma' }
 		],
-		api: { url: 'https://guaroypola-api.itzkevindev.tech/health', check: 'health' },
+		api: { url: 'https://guaroypola-api.itzkevindev.tech/health', check: 'health', paused: true },
 		accent: '#c9a227'
 	},
 	{
@@ -171,7 +195,7 @@ export function liveTargets(): {
 }[] {
 	return liveProjects.flatMap((p) => [
 		{ id: p.id, kind: 'site' as const, url: p.url, check: 'site' as const },
-		...(p.api ? [{ id: p.id, kind: 'api' as const, url: p.api.url, check: p.api.check }] : [])
+		...(p.api && !p.api.paused ? [{ id: p.id, kind: 'api' as const, url: p.api.url, check: p.api.check }] : [])
 	]);
 }
 

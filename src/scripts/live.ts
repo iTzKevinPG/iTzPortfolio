@@ -11,7 +11,7 @@
  *
  * Sin la función (p. ej. `astro dev`) todo queda en "unknown" y el texto lo explica: nunca rompe la página.
  */
-import type { Probe, StatusPayload } from '@/data/live';
+import { liveProjects, type Probe, type StatusPayload } from '@/data/live';
 
 const REFRESH_MS = 60_000;
 
@@ -27,7 +27,7 @@ export function initLive(): void {
 		el.setAttribute('data-state', state);
 		const code = el.querySelector('[data-live-code]');
 		const ms = el.querySelector('[data-live-ms]');
-		if (code) code.textContent = p ? (p.status ? String(p.status) : 'sin respuesta') : '—';
+		if (code) code.textContent = state === 'paused' ? 'Pausada' : p ? (p.status ? String(p.status) : 'sin respuesta') : '—';
 		if (ms) ms.textContent = p && p.status ? `${p.ms} ms` : '';
 	};
 
@@ -54,6 +54,10 @@ export function initLive(): void {
 
 		probes.forEach((el) => {
 			const [id, kind] = (el.getAttribute('data-live-probe') ?? '').split(':') as [string, 'site' | 'api'];
+			if (kind === 'api' && liveProjects.find((project) => project.id === id)?.api?.paused) {
+				setState(el, 'paused');
+				return;
+			}
 			const p = data.results[id]?.[kind];
 			setState(el, p ? (p.ok ? 'ok' : 'down') : 'unknown', p);
 		});
@@ -103,7 +107,10 @@ export function initLive(): void {
 	};
 
 	const unknown = (): void => {
-		probes.forEach((el) => setState(el, 'unknown'));
+		probes.forEach((el) => {
+			const [id, kind] = (el.getAttribute('data-live-probe') ?? '').split(':');
+			setState(el, kind === 'api' && liveProjects.find((p) => p.id === id)?.api?.paused ? 'paused' : 'unknown');
+		});
 		document.querySelectorAll('[data-live-checked]').forEach((el) => (el.textContent = 'estado no disponible'));
 	};
 
@@ -137,7 +144,10 @@ export function initLive(): void {
 		}, REFRESH_MS);
 	};
 
-	probes.forEach((el) => el.setAttribute('data-state', 'checking'));
+	probes.forEach((el) => {
+		const [id, kind] = (el.getAttribute('data-live-probe') ?? '').split(':');
+		setState(el, kind === 'api' && liveProjects.find((p) => p.id === id)?.api?.paused ? 'paused' : 'checking');
+	});
 	document.querySelectorAll('[data-live-refresh]').forEach((b) =>
 		b.addEventListener('click', () => {
 			void load();

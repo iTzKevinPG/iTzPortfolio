@@ -18,7 +18,7 @@ const board = [
 	...regular.map((p, i) => ({ p, wide: regular.length % 2 === 1 && i === regular.length - 1 })),
 	...featured.map((p) => ({ p, wide: true }))
 ];
-const apis = liveProjects.filter((p) => p.api).length;
+const apis = liveProjects.filter((p) => p.api && !p.api.paused).length;
 const steps = [
 	{
 		title: 'Un registro',
@@ -104,6 +104,8 @@ const steps = [
 				</span>
 				<span>
 					<i class="lg lg--down"></i> sin respuesta
+				</span>
+				<span><i class="lg" style="background:#e6b450"></i> API pausada
 				</span>
 			</p>
 		</section>
